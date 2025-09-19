@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Currículo - Brayan Mendes Santos</title>
+  <meta name="description" content="Currículo de Brayan Mendes Santos, Técnico em Informática" />
+  <meta name="author" content="Brayan Mendes Santos" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Fonte personalizada */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafb;
+      color: #1f2937;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    /* Dark mode */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #111827;
+        color: #d1d5db;
+      }
+      main {
+        background: #1f2937;
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.7);
+      }
+      a.text-blue-600:hover {
+        color: #93c5fd;
+      }
+      .tag {
+        background-color: #374151;
+        color: #d1d5db;
+      }
+    }
+
+    /* Glow cursor menor e mais sutil */
+    .glow-cursor {
+      position: fixed;
+      pointer-events: none;
+      width: 100px; /* menor */
+      height: 100px; /* menor */
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96,165,250,0.15) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: background 0.3s ease;
+      z-index: 9999;
+      animation: pulseGlow 2.5s infinite;
+      mix-blend-mode: screen;
+    }
+    @keyframes pulseGlow {
+      0%, 100% {
+        background: radial-gradient(circle, rgba(96,165,250,0.15) 0%, transparent 70%);
+      }
+      50% {
+        background: radial-gradient(circle, rgba(96,165,250,0.25) 0%, transparent 70%);
+      }
+    }
+
+    /* Foto com borda animada */
+    .photo-frame {
+      border-radius: 9999px;
+      padding: 4px;
+      background: linear-gradient(135deg, #3b82f6, #60a5fa, #3b82f6);
+      animation: borderShift 4s linear infinite;
+      display: inline-block;
+      box-shadow: 0 10px 15px rgba(59, 130, 246, 0.4);
+    }
+    @keyframes borderShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 200% 50%;
+      }
+    }
+
+    /* Fade-in com delay para seções */
+    section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Botões de contato */
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #3b82f6;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 6px rgb(59 130 246 / 0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-contact:hover {
+      background-color: #2563eb;
+      box-shadow: 0 6px 12px rgb(37 99 235 / 0.6);
+    }
+    .btn-contact svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Botão baixar currículo */
+    .btn-download {
+      background-color: #10b981;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 0.5rem;
+      font-weight: 700;
+      box-shadow: 0 4px 8px rgb(16 185 129 / 0.5);
+      transition: background-color 0.3s ease;
+      display: inline-block;
+      margin-top: 1rem;
+      text-decoration: none;
+    }
+    .btn-download:hover {
+      background-color: #059669;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-cursor" id="glowCursor"></div>
+
+  <main class="max-w-3xl mx-auto bg-white dark:bg-gray-800 p-10 rounded-3xl shadow-xl mt-12">
+    <header class="flex flex-col sm:flex-row items-center gap-8 mb-10">
+      <div class="photo-frame">
+        <img
+          src="brayan.jpg.jpg"
+          alt="Foto de Brayan Mendes Santos"
+          class="w-36 h-36 object-cover rounded-full"
+          loading="lazy"
+        />
+      </div>
+      <div class="flex-1 text-center sm:text-left">
+        <h1 class="text-4xl font-extrabold text-blue-700 dark:text-blue-400 mb-2">Brayan Mendes Santos</h1>
+        <div class="flex flex-wrap justify-center sm:justify-start gap-4 text-gray-700 dark:text-gray-300 text-sm font-medium">
+          <a href="mailto:mendessantosbrayan@gmail.com" class="btn-contact" aria-label="Enviar email para Brayan Mendes Santos">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2.01 6.5L12 13l9.99-6.5v11H2.01v-11zM12 15l-10-6.5V18h20v-9.5L12 15z"/></svg>
+            mendessantosbrayan@gmail.com
+          </a>
+          <a href="tel:+5521992152124" class="btn-contact" aria-label="Ligar para Brayan Mendes Santos">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 21.5 2.5 13.93 2.5 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.2 2.2z"/></svg>
+            (21) 99215-2124
+          </a>
+        </div>
+        <p class="mt-4 text-gray-600 dark:text-gray-400 text-sm">
+          Avenida Campista quadra 4 lote 4 casa 1, Rio de Janeiro - RJ, 23097-140
+        </p>
+        <p class="mt-1 text-gray-600 dark:text-gray-400 text-sm">
+          Nascido em 11/07/2006 — Brasileiro — Solteiro
+        </p>
+        <a href="Currículo-Brayan.pdf" class="btn-download" aria-label="Baixar currículo em PDF">⬇️ Baixar Currículo (PDF)</a>
+      </div>
+    </header>
+
+    <section class="mb-8" data-delay="0">
+      <h2 class="text-2xl font-semibold text-blue-700 dark:text-blue-400 border-b border-blue-300 dark:border-blue-600 pb-2 mb-4">Formação Acadêmica</h2>
+      <p class="text-gray-700 dark:text-gray-300 text-lg">
+        <strong>Técnico em Informática</strong> - Estácio de Sá – Rio de Janeiro, RJ
+        <span class="block italic text-gray-500 dark:text-gray-400">(02/2025 – 12/2025) - Cursando</span>
+      </p>
+    </section>
+
+    <section class="mb-8" data-delay="150">
+      <h2 class="text-2xl font-semibold text-blue-700 dark:text-blue-400 border-b border-blue-300 dark:border-blue-600 pb-2 mb-6">Habilidades e Competências</h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-8 text-gray-700 dark:text-gray-300 text-lg">
+        <li class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Motivação para aprendizado e desenvolvimento constantes
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Facilidade com aplicativos de mensagens e redes sociais
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Gentileza no relacionamento interpessoal
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Determinação e persistência na conquista de metas
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Empatia diante das necessidades das pessoas
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Proatividade em solucionar problemas
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Disposição para trabalho em equipe
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Capacidade de liderança em equipes
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Noções dos principais sistemas e tecnologias da área
+        </li>
+      </ul>
+    </section>
+
+    <section class="mb-8" data-delay="300">
+      <h2 class="text-2xl font-semibold text-blue-700 dark:text-blue-400 border-b border-blue-300 dark:border-blue-600 pb-2 mb-4">Projetos Sociais</h2>
+      <ul class="list-disc pl-5 space-y-2 text-gray-700 dark:text-gray-300">
+        <li>Um dos líderes do projeto jumemi (Juvenis Metodistas em missões) onde ações sociais são feitas. (1 ano)</li>
+        <li>Entrega de comida e cobertores a moradores de rua. (1 ano)</li>
+      </ul>
+    </section>
+
+    <section data-delay="450">
+      <h2 class="text-2xl font-semibold text-blue-700 dark:text-blue-400 border-b border-blue-300 dark:border-blue-600 pb-2 mb-4">Objetivo</h2>
+      <ul class="list-disc pl-5 space-y-2 text-gray-700 dark:text-gray-300">
+        <li>Aprender com profissionais consolidados na área.</li>
+        <li>Crescer profissionalmente na área de Técnico em Informática.</li>
+        <li>Contribuir com dedicação e desempenho para o crescimento da empresa.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // Cursor glow follow
+    const glowCursor = document.getElementById('glowCursor');
+    window.addEventListener('mousemove', e => {
+      glowCursor.style.left = e.clientX + 'px';
+      glowCursor.style.top = e.clientY + 'px';
+    });
+
+    // Scroll fade-in with delay
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.getAttribute('data-delay') || 0;
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, delay);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
